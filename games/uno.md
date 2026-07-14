@@ -5,7 +5,7 @@ Matcha färg eller siffra — bli först av med alla kort.
 ## Förberedelser
 
 - 7 kort var
-- Resten blir draghög
+- Resten blir talong (draghög)
 - Vänd översta kortet till kasthög
 
 ## Spelets gång
@@ -28,12 +28,12 @@ Matcha färg eller siffra — bli först av med alla kort.
 
 ## Variants
 
-| Rule                        | No     | Yes            | Note                                                   |
-| --------------------------- | ------ | -------------- | ------------------------------------------------------ |
-| Stapla +2 på +2             | Nej    | Ja             | Straffet summeras tills någon inte kan svara           |
-| Stapla +4 på +4             | Nej    | Ja             |                                                        |
-| Dra tills du kan spela      | 1 kort | Tills spelbart | Gäller när du inte kan spela                           |
-| Hoppa in med identiskt kort | Nej    | Ja             | Även utanför din tur                                   |
-| 7:or byter hand             | Nej    | Ja             | Spelar du en 7:a: byt hand med valfri spelare          |
-| 0:or skickar vidare         | Nej    | Ja             | Spelar du en 0:a: alla skickar handen i spelriktningen |
-| +4 kräver att färg saknas   | Nej    | Ja             | Får utmanas; bluff = dra 4 själv                       |
+| Rule                            |   No   |  Yes   | Note                                                                            |
+| ------------------------------- | :----: | :----: | ------------------------------------------------------------------------------- |
+| Lägg flera +2 summerar straffet |  Nej   |   Ja   | En spelare som lägger flera +2 gör att nästa spelare ska ta upp antal x 2 kort. |
+| Lägg flera +4 summerar straffet |  Nej   |   Ja   | En spelare som lägger flera +4 gör att nästa spelare ska ta upp antal x 4 kort. |
+| Plussad får spela kort          |  Nej   |   Ja   | En spelare som blir plussad med +2 eller +4 ska inte stå över sin tur.          |
+| Dra tills du kan spela          | 1 kort | 3 kort | Dra kort ett och ett tills du kan lägga, eller tills du dragit så många du får. |
+| 7:or byter hand                 |  Nej   |   Ja   | Spelar du en 7:a: byt hand med valfri spelare                                   |
+| 0:or skickar vidare             |  Nej   |   Ja   | Spelar du en 0:a: alla skickar handen i spelriktningen                          |
+| Speltvång                       |  Nej   |   Ja   | Kan man lägga så måste man.                                                     |

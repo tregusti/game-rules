@@ -29,7 +29,7 @@ Conventions:
 - This file must not be listed in games.json.
 -->
 
-| Rule                       | No     | Yes            | Note                   |
-| -------------------------- | ------ | -------------- | ---------------------- |
-| A yes/no house rule        | Nej    | Ja             | Optional clarification |
+| Rule                       |   No   |      Yes       | Note                   |
+| -------------------------- | :----: | :------------: | ---------------------- |
+| A yes/no house rule        |  Nej   |       Ja       | Optional clarification |
 | A rule with custom options | 1 kort | Tills spelbart |                        |
