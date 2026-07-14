@@ -19,8 +19,8 @@ Matcha färg eller siffra — bli först av med alla kort.
 - **Hoppa över**: nästa spelare står över
 - **Byt riktning**: turordningen vänder
 - **+2**: nästa spelare drar 2 kort och står över
-- **Byt färg**: välj ny färg
 - **+4**: välj ny färg; nästa spelare drar 4 kort och står över
+- **Byt färg**: välj ny färg
 
 ## Vinst
 

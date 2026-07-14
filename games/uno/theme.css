@@ -1,0 +1,8 @@
+/* Uno: red and yellow from the classic deck on a warm pale-yellow page. */
+:root {
+  --theme-bg: #fff7e0;
+  --theme-text: #26211c;
+  --theme-accent: #d2232a;
+  --theme-frame: #e3a90f;
+  --theme-surface: #ffffff;
+}

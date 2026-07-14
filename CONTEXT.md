@@ -1,14 +1,28 @@
 # Game Rules
 
 Short, list-form rules for board and card games, plus printable variants sheets
-so a group can agree on house rules before play starts. One game = one Markdown
-file; a static page renders everything. UI chrome is in Swedish; all project
-texts are in English.
+so a group can agree on house rules before play starts. One game = one folder;
+a static page renders everything. UI chrome is in Swedish; all project texts
+are in English.
 
 ## Language
 
-**Game**: A board or card game whose rules are documented as a single Markdown
-file in `games/`.
+**Game**: A board or card game whose rules and presentation live in a single
+game folder.
+
+**Game folder**: The folder in `games/` named by the game's id, holding
+everything about one game: its rules file, its theme, and optionally its logo.
+
+**Rules file**: The one Markdown file in a game folder, holding the rule card
+prose and the variants section together — the rules stay next to the variants
+so they are at hand when authoring variants.
+
+**Theme**: A game's small set of colors that restyles its entire page. Every
+game has one; the template's theme is the default look. The theme never
+affects the printed sheet, which stays black on white.
+
+**Logo**: An optional image for a game, shown on its page above the rules and
+omitted in print.
 
 **Rule card**: A game's rules in short list form, meant to print on A6 and be
 read fast. Prose is kept to a minimum — bullet lists are the norm. _Avoid_:

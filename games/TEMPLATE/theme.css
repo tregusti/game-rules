@@ -1,0 +1,12 @@
+/*
+ * Per-game theme: override any of these to restyle the whole game page.
+ * Colors only — layout, typography, and print styles are global (print is
+ * always black on white, so the theme never affects the printed sheet).
+ */
+:root {
+  --theme-bg: #f7f1e3; /* page background */
+  --theme-text: #2b2620; /* body text */
+  --theme-accent: #1a5c6b; /* headings, links, sheet header row */
+  --theme-frame: #c8b89a; /* card borders and table lines */
+  --theme-surface: #ffffff; /* card and sheet background */
+}

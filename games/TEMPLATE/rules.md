@@ -4,6 +4,11 @@ One-line tagline describing the game (optional, rendered muted).
 
 <!--
 Conventions:
+- One game = one folder under games/ named by the game id, containing:
+  - rules.md (this file) — rule card prose plus the Variants section
+  - theme.css — the game's colors (see theme.css here for the variables)
+  - an optional logo image, referenced by a `logo` filename field on the
+    game's entry in games.json
 - The H1 is the game name; it also becomes the variants sheet header.
 - All sections are free-form except `## Variants` — use whatever headings
   the game needs (Förberedelser, Spelets gång, Vinst, ...).
@@ -26,7 +31,7 @@ Conventions:
 - Option texts can be anything short ("1 kort", "Tills spelbart") — they are
   repeated in every session group on the sheet, so keep them REALLY short.
 - Note is optional; it renders muted under the rule name, never as a column.
-- This file must not be listed in games.json.
+- This TEMPLATE folder must not be listed in games.json.
 -->
 
 | Rule                       |   No   |      Yes       | Note                   |

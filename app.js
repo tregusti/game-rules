@@ -45,7 +45,14 @@ async function renderGame(id) {
     app.innerHTML = '<p class="error">Spelet hittades inte.</p>';
     return;
   }
-  const res = await fetch(`games/${id}.md`);
+  document.head.insertAdjacentHTML(
+    "beforeend",
+    `<link rel="stylesheet" href="games/${id}/theme.css">`,
+  );
+  const [res, games] = await Promise.all([
+    fetch(`games/${id}/rules.md`),
+    fetch("games/games.json").then((r) => (r.ok ? r.json() : [])),
+  ]);
   if (!res.ok) {
     app.innerHTML = '<p class="error">Spelet hittades inte.</p>';
     return;
@@ -55,8 +62,13 @@ async function renderGame(id) {
   const tokens = marked.lexer(md);
   const { rest, variants, title } = extractVariants(tokens);
 
+  const logoFile = games.find((g) => g.id === id)?.logo;
+  const logo = logoFile
+    ? `<img class="game-logo" src="games/${id}/${encodeURIComponent(logoFile)}" alt="${escapeHtml(title)}">`
+    : "";
+
   document.title = title ? `${title} – Spelregler` : "Spelregler";
-  app.innerHTML = `<article class="rules">${marked.parser(rest)}</article>`;
+  app.innerHTML = `${logo}<article class="rules">${marked.parser(rest)}</article>`;
   if (variants) {
     app.insertAdjacentElement("beforeend", buildVariantsSheet(title, variants));
   }
