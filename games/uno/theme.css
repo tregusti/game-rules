@@ -6,3 +6,41 @@
   --theme-frame: #e3a90f;
   --theme-surface: #ffffff;
 }
+
+.uno-skip {
+  --offset-x: 10;
+  --offset-y: 0;
+}
+.uno-switch {
+  --offset-x: 11;
+  --offset-y: 0;
+}
+.uno-2 {
+  --offset-x: 12;
+  --offset-y: 0;
+}
+.uno-4 {
+  --offset-x: 13;
+  --offset-y: 4;
+}
+.uno-color {
+  --offset-x: 13;
+  --offset-y: 0;
+}
+.uno-card {
+  --card-width: 30px;
+  --card-ratio: 1.5;
+  --card-height: calc(var(--card-ratio) * var(--card-width));
+
+  background-image: url(/games/uno/cards.svg);
+  background-repeat: no-repeat;
+  background-size: calc(var(--card-width) * 14) calc(var(--card-height) * 8);
+  width: var(--card-width);
+  height: var(--card-height);
+  background-position-x: calc(-1 * var(--card-width) * var(--offset-x));
+  background-position-y: calc(-1 * var(--card-height) * var(--offset-y));
+
+  display: block;
+  margin-right: 8px;
+  float: left;
+}
