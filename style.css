@@ -154,7 +154,7 @@ table.variants {
 }
 .variants th,
 .variants td {
-  border-bottom: 1px solid var(--frame-soft);
+  border-bottom: 1px dotted var(--frame-soft);
   padding: 0.35rem 0.2rem;
 }
 .variants thead th {
@@ -176,6 +176,7 @@ table.variants {
   color: var(--muted);
   font-size: 0.68rem;
   line-height: 1.25;
+  font-style: italic;
 }
 .variants td.opt {
   text-align: center;
@@ -185,10 +186,14 @@ table.variants {
 }
 .variants td.g-start,
 .variants th.g-start {
-  border-left: 2px solid var(--theme-frame);
+  border-left: 1px solid var(--theme-frame);
 }
 .variants tbody td.g-start {
   border-left-color: var(--theme-frame);
+}
+.variants td:last-child,
+.variants th:last-child {
+  border-right: 1px solid var(--theme-frame);
 }
 
 /* Print: everything at A6, dark on white */
@@ -227,7 +232,6 @@ table.variants {
     margin: 0.7rem 0 0.3rem;
   }
   .rules > p:first-of-type,
-  .variants td.rule .note,
   .sheet-tag {
     color: #444;
   }
@@ -262,6 +266,7 @@ table.variants {
   }
   .variants td.rule .note {
     font-size: 5.5pt;
+    font-style: italic;
   }
   .variants td.opt {
     font-size: 6pt;
@@ -269,5 +274,9 @@ table.variants {
   .variants td.g-start,
   .variants th.g-start {
     border-left: 1pt solid #000;
+  }
+  .variants td:last-child,
+  .variants th:last-child {
+    border-right: 1pt solid #000;
   }
 }

@@ -1,1 +1,4 @@
-[{ "id": "uno", "name": "Uno", "logo": "logo.png" }]
+[
+  { "id": "uno", "name": "Uno", "logo": "logo.png" },
+  { "id": "vandtia", "name": "Vändtia" }
+]

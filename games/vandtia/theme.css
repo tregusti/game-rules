@@ -1,0 +1,8 @@
+/* Vändtia: bold red and black on a crisp white page. */
+:root {
+  --theme-bg: #ffffff;
+  --theme-text: #1a1a1a;
+  --theme-accent: #c8102e;
+  --theme-frame: #777;
+  --theme-surface: #ffffff;
+}
