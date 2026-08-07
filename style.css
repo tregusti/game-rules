@@ -297,6 +297,20 @@ table.variants {
     border-bottom: 2px solid var(--theme-accent);
     padding: 0.25rem 0.2rem;
   }
+  /* Group-title row (spanning "Spelomgång" over all session columns) has
+     no divider of its own — the numbered row below it keeps the strong
+     accent divider that separates headers from body. Its left border
+     starts here so it runs the same height as the table's right border. */
+  thead tr:first-child th.rule {
+    border-bottom: none;
+  }
+  th.group-title {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    border-bottom: none;
+    border-left: 1px solid var(--theme-frame);
+  }
   td.rule {
     text-align: left;
     padding-right: 0.5rem;
@@ -443,6 +457,13 @@ table.variants {
       color: #000;
       border-bottom: 1pt solid #000;
       font-size: 7pt;
+    }
+    thead tr:first-child th.rule {
+      border-bottom: none;
+    }
+    th.group-title {
+      border-bottom: none;
+      border-left: 1pt solid #000;
     }
     td.rule {
       width: 34%;

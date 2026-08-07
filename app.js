@@ -142,7 +142,10 @@ function buildVariantsSheet(title, variants) {
       <span class="sheet-tag">Husregler</span>
     </header>
     <table class="variants">
-      <thead><tr><th class="rule"></th>${groupHeaders}</tr></thead>
+      <thead>
+        <tr><th class="rule"></th><th colspan="${SESSION_GROUPS * 2}" class="group-title">Spelomgång</th></tr>
+        <tr><th class="rule"></th>${groupHeaders}</tr>
+      </thead>
       <tbody>${rows}</tbody>
     </table>`;
   return sheet;
