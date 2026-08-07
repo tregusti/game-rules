@@ -82,6 +82,45 @@ h2 {
   li {
     margin: 0.25rem 0;
   }
+  /* Numbered steps: `li` is a 2-column grid (gutter + text) and the number
+     is a normal grid item, right-aligned via `justify-self: end` — it
+     stays flush against the text regardless of digit count, no fixed-width
+     background or per-item nudging needed. */
+  ol {
+    list-style: none;
+    counter-reset: step;
+    padding-left: 0;
+    margin: 0.4rem 0;
+
+    li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 2.2rem 1fr;
+      column-gap: 0.5rem;
+      align-items: center;
+
+      &::before {
+        /* Top+bottom padding always sums to 2 * --num-pad-v, so the pill's
+           height/position stays put — --num-nudge only shifts the glyph up
+           inside it, compensating for the font's visual weight. */
+        --num-pad-v: 0.02em;
+        --num-nudge: 2px;
+
+        content: counter(step);
+        justify-self: end;
+        background: color-mix(in srgb, var(--theme-accent) 15%, transparent);
+        color: var(--theme-accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+        font-family: "Playfair Display", Georgia, serif;
+        border-radius: 5px;
+        padding-top: calc(var(--num-pad-v) - var(--num-nudge));
+        padding-bottom: calc(var(--num-pad-v) + var(--num-nudge));
+        padding-left: 0.6em;
+        padding-right: 0.6em;
+      }
+    }
+  }
   & > p:first-of-type {
     color: var(--muted);
     font-style: italic;
@@ -311,6 +350,18 @@ table.variants {
   .rules > p:first-of-type,
   .sheet-tag {
     color: #444;
+  }
+  .rules ol li {
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.35rem;
+
+    &::before {
+      background: none;
+      color: #000;
+      border: 0.5pt solid #000;
+      font-size: 8pt;
+      border-radius: 3pt;
+    }
   }
 
   .sheet {
