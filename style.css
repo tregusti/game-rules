@@ -324,36 +324,50 @@ table.variants {
     font-size: 12pt;
   }
 
+  table:not(.variants) {
+    font-size: 8pt;
+
+    th {
+      color: #000;
+    }
+    th,
+    td {
+      padding: 2pt 3pt;
+      border-bottom: 0.5pt dotted #999;
+    }
+  }
+
   table.variants {
     font-size: 7pt;
-  }
-  .variants th,
-  .variants td {
-    border-bottom: 0.5pt solid #999;
-    padding: 2pt 1pt;
-  }
-  .variants thead th {
-    background: none;
-    color: #000;
-    border-bottom: 1pt solid #000;
-    font-size: 7pt;
-  }
-  .variants td.rule {
-    width: 34%;
-  }
-  .variants td.rule .note {
-    font-size: 5.5pt;
-    font-style: italic;
-  }
-  .variants td.opt {
-    font-size: 6pt;
-  }
-  .variants td.g-start,
-  .variants th.g-start {
-    border-left: 1pt solid #000;
-  }
-  .variants td:last-child,
-  .variants th:last-child {
-    border-right: 1pt solid #000;
+
+    th,
+    td {
+      border-bottom: 0.5pt solid #999;
+      padding: 2pt 1pt;
+    }
+    th {
+      background: none;
+      color: #000;
+      border-bottom: 1pt solid #000;
+      font-size: 7pt;
+    }
+    td.rule {
+      width: 34%;
+    }
+    td.rule .note {
+      font-size: 5.5pt;
+      font-style: italic;
+    }
+    td.opt {
+      font-size: 6pt;
+    }
+    td.g-start,
+    th.g-start {
+      border-left: 1pt solid #000;
+    }
+    td:last-child,
+    th:last-child {
+      border-right: 1pt solid #000;
+    }
   }
 }
