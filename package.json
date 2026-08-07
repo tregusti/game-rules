@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "serve ."
+    "start": "serve -p 3434 ."
   },
   "devDependencies": {
     "lefthook": "^2.1.10",
