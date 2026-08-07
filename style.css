@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=Playfair+Display:wght@700;900&display=swap");
+
 /* Defaults match games/TEMPLATE/theme.css; each game overrides them in
    games/<id>/theme.css. Muted and soft shades are derived, so a theme only
    sets the five --theme-* colors. */
@@ -18,42 +20,49 @@
 
 body {
   margin: 0;
-  padding: 1.5rem 1rem 3rem;
+  padding: 0;
   background: var(--theme-bg);
   color: var(--theme-text);
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.45;
+  font-family: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  line-height: 1.35;
+}
+
+#content {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--theme-surface);
+  border-left: 1px solid var(--theme-frame);
+  border-right: 1px solid var(--theme-frame);
+  min-height: 100vh;
 }
 
 #nav {
-  max-width: 640px;
-  margin: 0 auto 1rem;
+  margin-bottom: 1rem;
   font-size: 0.9rem;
-}
-#nav a {
-  color: var(--theme-accent);
-  text-decoration: none;
-}
-#nav a:hover {
-  text-decoration: underline;
-}
 
-main {
-  max-width: 640px;
-  margin: 0 auto;
+  a {
+    color: var(--theme-accent);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
 h1 {
   color: var(--theme-accent);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
   font-size: 2rem;
   margin: 0 0 0.25rem;
 }
 h2 {
   color: var(--theme-accent);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
   font-size: 1.15rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid var(--theme-frame);
+  border-bottom: 2px solid var(--theme-accent);
   padding-bottom: 0.2rem;
   margin: 1.5rem 0 0.6rem;
 }
@@ -65,17 +74,19 @@ h2 {
   margin: 0 auto 0.5rem;
 }
 
-.rules ul {
-  padding-left: 1.2rem;
-  margin: 0.4rem 0;
-}
-.rules li {
-  margin: 0.25rem 0;
-}
-.rules > p:first-of-type {
-  color: var(--muted);
-  font-style: italic;
-  margin-top: 0;
+.rules {
+  ul {
+    padding-left: 1.2rem;
+    margin: 0.4rem 0;
+  }
+  li {
+    margin: 0.25rem 0;
+  }
+  & > p:first-of-type {
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0;
+  }
 }
 
 .loading,
@@ -113,9 +124,10 @@ h2 {
   font-size: 1.15rem;
   font-weight: 700;
   text-decoration: none;
-}
-.game-link:hover {
-  border-color: var(--theme-accent);
+
+  &:hover {
+    border-color: var(--theme-accent);
+  }
 }
 
 /* Variants sheet */
@@ -147,53 +159,100 @@ h2 {
   letter-spacing: 0.08em;
 }
 
+q {
+  quotes: none;
+  background: color-mix(in srgb, var(--theme-accent) 12%, transparent);
+  border-radius: 0.5em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.05em 0.4em;
+
+  &::before,
+  &::after {
+    font-weight: 700;
+    font-size: 1.8em;
+    /* line-height: 0 keeps this inline (not inline-block), so the oversized
+       glyph overflows visually instead of reserving layout space — and
+       stays a non-atomic inline box, so it can't wrap onto its own line
+       away from the quoted text. */
+    line-height: 0;
+    color: var(--theme-accent);
+    vertical-align: -0.35em;
+  }
+  &::before {
+    content: "\201C";
+    margin-right: 0.08em;
+  }
+  &::after {
+    content: "\201D";
+    margin-left: 0.08em;
+  }
+}
+
+table:not(.variants) {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: var(--theme-accent);
+  }
+  th,
+  td {
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px dotted var(--frame-soft);
+  }
+}
+
 table.variants {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.8rem;
-}
-.variants th,
-.variants td {
-  border-bottom: 1px dotted var(--frame-soft);
-  padding: 0.35rem 0.2rem;
-}
-.variants thead th {
-  background: var(--theme-accent);
-  color: #fff;
-  font-size: 0.7rem;
-  text-align: center;
-  padding: 0.25rem 0.2rem;
-}
-.variants thead th.rule {
-  background: none;
-}
-.variants td.rule {
-  text-align: left;
-  padding-right: 0.5rem;
-  width: 38%;
-}
-.variants td.rule .note {
-  color: var(--muted);
-  font-size: 0.68rem;
-  line-height: 1.25;
-  font-style: italic;
-}
-.variants td.opt {
-  text-align: center;
-  font-size: 0.7rem;
-  line-height: 1.15;
-  word-break: break-word;
-}
-.variants td.g-start,
-.variants th.g-start {
-  border-left: 1px solid var(--theme-frame);
-}
-.variants tbody td.g-start {
-  border-left-color: var(--theme-frame);
-}
-.variants td:last-child,
-.variants th:last-child {
-  border-right: 1px solid var(--theme-frame);
+
+  th,
+  td {
+    border-bottom: 1px dotted var(--frame-soft);
+    padding: 0.35rem 0.2rem;
+  }
+  th {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    background: none;
+    color: var(--theme-accent);
+    font-size: 0.75rem;
+    text-align: center;
+    border-bottom: 2px solid var(--theme-accent);
+    padding: 0.25rem 0.2rem;
+  }
+  td.rule {
+    text-align: left;
+    padding-right: 0.5rem;
+    width: 38%;
+  }
+  td.rule .note {
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.25;
+    font-style: italic;
+  }
+  td.opt {
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    word-break: break-word;
+  }
+  td.g-start,
+  th.g-start {
+    border-left: 1px solid var(--theme-frame);
+  }
+  td.g-start {
+    border-left-color: var(--theme-frame);
+  }
+  td:last-child,
+  th:last-child {
+    border-right: 1px solid var(--theme-frame);
+  }
 }
 
 /* Print: everything at A6, dark on white */
@@ -212,12 +271,30 @@ table.variants {
     font-size: 9pt;
     line-height: 1.3;
   }
+  #content {
+    max-width: none;
+    border: none;
+  }
+  q {
+    background: none;
+    border-radius: 0;
+    padding: 0;
+
+    &::before,
+    &::after {
+      display: inline;
+      font-size: 1em;
+      font-weight: normal;
+      color: #000;
+      margin: 0;
+      vertical-align: baseline;
+    }
+  }
   #nav,
   .game-logo {
     display: none;
   }
   main {
-    max-width: none;
     margin: 0;
   }
 

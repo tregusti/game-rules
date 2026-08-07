@@ -26,6 +26,7 @@ async function renderFrontPage() {
 
   document.title = "Spelregler";
   const list = games
+    .sort((a, b) => a.name.localeCompare(b.name))
     .map(
       (g) =>
         `<li><a class="game-link" href="?game=${encodeURIComponent(g.id)}">${escapeHtml(g.name)}</a></li>`,
