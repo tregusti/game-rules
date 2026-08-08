@@ -433,6 +433,7 @@ table.variants {
 
   table:not(.variants) {
     font-size: 8pt;
+    break-inside: avoid;
 
     th {
       color: #000;
