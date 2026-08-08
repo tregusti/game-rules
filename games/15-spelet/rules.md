@@ -1,6 +1,7 @@
 # 15-spelet
 
-Det spel jag växte upp med hos min far. En variant av kontraktrummy.
+Det spel jag växte upp med hos min far. En variant av kontraktrummy, eller
+progressiv rummy.
 
 ## Förberedelser
 
@@ -9,10 +10,12 @@ Det spel jag växte upp med hos min far. En variant av kontraktrummy.
 - Lägg ett uppvänt kort mellan er som bildar kasthög.
 - Resterande kort blir draghög.
 
-## Vilda kort
+## Speciella kort
 
-Jokrar och alla 2or är vilda. Det betyder att de kan ersätta ett annat vanligt
-kort.
+Jokrar och alla 2or är vilda kort. Det betyder att de kan ersätta ett annat
+vanligt kort.
+
+Ess kan vara både höga och låga, men inte samtidigt.
 
 ## Kombinationer
 
