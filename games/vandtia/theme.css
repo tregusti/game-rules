@@ -1,8 +1,8 @@
-/* Vändtia: bold red and black on a crisp white page. */
+/* Vändtia: Based on https://colorhunt.co/palette/321e4843637e65dcd5d9fff4 */
 :root {
-  --theme-bg: #ffffff;
-  --theme-text: #1a1a1a;
-  --theme-accent: #c8102e;
-  --theme-frame: #777;
+  --theme-bg: #d9fff4;
+  --theme-text: #321e48;
+  --theme-accent: #43637e;
+  --theme-frame: #65dcd5;
   --theme-surface: #ffffff;
 }
