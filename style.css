@@ -100,6 +100,8 @@ h2 {
       height: 0.55em;
       border-radius: 2px;
       background: var(--theme-accent);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
     }
   }
   ul ul li::before {
@@ -151,6 +153,8 @@ h2 {
         padding-bottom: calc(var(--num-pad-v) + var(--num-nudge));
         padding-left: 0.6em;
         padding-right: 0.6em;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
     }
   }
@@ -350,6 +354,9 @@ table.variants {
 }
 
 @media print {
+  /* Grayscale comes from explicit colors below, not `filter: grayscale()`
+     on body — that filter makes Firefox print (and print-to-PDF) a blank
+     page. See https://bugzilla.mozilla.org/show_bug.cgi?id=943443 */
   body {
     background: #fff;
     color: #000;
@@ -398,17 +405,9 @@ table.variants {
   .sheet-tag {
     color: #444;
   }
-  .rules ol li {
-    grid-template-columns: 1.6rem 1fr;
-    column-gap: 0.35rem;
-
-    &::before {
-      background: none;
-      color: #000;
-      border: 0.5pt solid #000;
-      font-size: 8pt;
-      border-radius: 3pt;
-    }
+  .rules ol li::before {
+    background: #eee;
+    color: #000;
   }
   .rules ul li::before {
     background: #000;
