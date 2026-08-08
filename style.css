@@ -12,6 +12,16 @@
 
   --muted: color-mix(in srgb, var(--theme-text) 55%, var(--theme-bg));
   --frame-soft: color-mix(in srgb, var(--theme-frame) 50%, var(--theme-bg));
+  --accented-bg-strong: color-mix(
+    in srgb,
+    var(--theme-accent) 35%,
+    var(--theme-surface)
+  );
+  --accented-bg-light: color-mix(
+    in srgb,
+    var(--accented-bg-strong) 40%,
+    var(--theme-surface)
+  );
 }
 
 * {
@@ -99,7 +109,7 @@ h2 {
       width: 0.55em;
       height: 0.55em;
       border-radius: 2px;
-      background: var(--theme-accent);
+      background: var(--accented-bg-strong);
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
@@ -107,12 +117,10 @@ h2 {
   ul ul li::before {
     width: 0.45em;
     height: 0.45em;
-    background: color-mix(in srgb, var(--theme-accent) 60%, var(--theme-bg));
   }
   ul ul ul li::before {
     width: 0.35em;
     height: 0.35em;
-    background: color-mix(in srgb, var(--theme-accent) 35%, var(--theme-bg));
   }
   li {
     margin: 0.25rem 0;
@@ -143,7 +151,7 @@ h2 {
 
         content: counter(step);
         justify-self: end;
-        background: color-mix(in srgb, var(--theme-accent) 15%, transparent);
+        background: var(--accented-bg-light);
         color: var(--theme-accent);
         font-weight: 700;
         font-size: 0.9rem;
