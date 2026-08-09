@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { marked } from "marked";
 
 import { loadGame, loadGameList, themeUrl } from "./game.js";
 
@@ -25,7 +24,7 @@ const manifest = JSON.stringify([
 ]);
 
 function deps(files) {
-  return { fetch: fakeFetch(files), marked };
+  return { fetch: fakeFetch(files) };
 }
 
 test("loadGameList returns the manifest sorted by name", async () => {

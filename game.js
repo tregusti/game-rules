@@ -2,13 +2,17 @@
 // the manifest, and how a rules file becomes a page. Callers get an id in and a
 // Game out.
 
+// Resolved by the import map in index.html in the browser, and by node_modules
+// under Node, so the page and the tests parse with the same marked.
+import { marked } from "marked";
+
 const MANIFEST_URL = "games/games.json";
 const GAME_ID = /^[\w-]+$/;
 
-// Browser adapters; tests pass their own.
-function adapters({ fetch, marked = globalThis.marked } = {}) {
-  // fetch must stay bound to the global object, so it is wrapped, not aliased.
-  return { fetch: fetch ?? ((url) => globalThis.fetch(url)), marked };
+// The browser's fetch, unless a caller supplies one. It must stay bound to the
+// global object, so it is wrapped rather than aliased.
+function fetcher({ fetch } = {}) {
+  return fetch ?? ((url) => globalThis.fetch(url));
 }
 
 /**
@@ -22,7 +26,7 @@ export function themeUrl(id) {
 
 /** The games on the site, ordered for display. */
 export async function loadGameList(deps) {
-  const { fetch } = adapters(deps);
+  const fetch = fetcher(deps);
   const games = await loadManifest(fetch);
   if (!games) throw new Error(`${MANIFEST_URL} is unavailable`);
   return games.sort((a, b) => a.name.localeCompare(b.name));
@@ -37,7 +41,7 @@ export async function loadGameList(deps) {
  * }>}
  */
 export async function loadGame(id, deps) {
-  const { fetch, marked } = adapters(deps);
+  const fetch = fetcher(deps);
   if (!GAME_ID.test(id)) return null;
 
   const [res, entry] = await Promise.all([
@@ -47,7 +51,7 @@ export async function loadGame(id, deps) {
   if (!res.ok) return null;
 
   const tokens = marked.lexer(await res.text());
-  const { rest, variants, title } = extractVariants(tokens, marked);
+  const { rest, variants, title } = extractVariants(tokens);
 
   return {
     title,
@@ -73,7 +77,7 @@ async function manifestEntry(fetch, id) {
 
 // Splits the token stream: everything except the `## Variants` heading and
 // its table is rendered as ordinary Markdown.
-function extractVariants(tokens, marked) {
+function extractVariants(tokens) {
   const rest = [];
   let variants = null;
   let title = "";
@@ -92,10 +96,10 @@ function extractVariants(tokens, marked) {
     if (skipTable) {
       if (tok.type === "table") {
         variants = tok.rows.map((cells) => ({
-          rule: cellHtml(marked, cells[0]),
-          no: cellHtml(marked, cells[1]),
-          yes: cellHtml(marked, cells[2]),
-          note: cellHtml(marked, cells[3]),
+          rule: cellHtml(cells[0]),
+          no: cellHtml(cells[1]),
+          yes: cellHtml(cells[2]),
+          note: cellHtml(cells[3]),
         }));
         skipTable = false;
         continue;
@@ -108,6 +112,6 @@ function extractVariants(tokens, marked) {
   return { rest, variants, title };
 }
 
-function cellHtml(marked, cell) {
+function cellHtml(cell) {
   return cell ? marked.parseInline(cell.text) : "";
 }
