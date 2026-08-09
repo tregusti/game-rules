@@ -1,3 +1,5 @@
+import { loadGame, loadGameList, themeUrl } from "./game.js";
+
 const SESSION_GROUPS = 4;
 
 const app = document.getElementById("app");
@@ -20,13 +22,10 @@ async function main() {
 
 async function renderFrontPage() {
   nav.hidden = true;
-  const res = await fetch("games/games.json");
-  if (!res.ok) throw new Error(`games.json: ${res.status}`);
-  const games = await res.json();
+  const games = await loadGameList();
 
   document.title = "Spelregler";
   const list = games
-    .sort((a, b) => a.name.localeCompare(b.name))
     .map(
       (g) =>
         `<li><a class="game-link" href="?game=${encodeURIComponent(g.id)}">${escapeHtml(g.name)}</a></li>`,
@@ -42,78 +41,33 @@ async function renderFrontPage() {
 
 async function renderGame(id) {
   nav.hidden = false;
-  if (!/^[\w-]+$/.test(id)) {
+  // Start the theme downloading alongside the rules, not after them.
+  const theme = themeUrl(id);
+  if (theme) {
+    document.head.insertAdjacentHTML(
+      "beforeend",
+      `<link rel="stylesheet" href="${theme}">`,
+    );
+  }
+
+  const game = await loadGame(id);
+  if (!game) {
     app.innerHTML = '<p class="error">Spelet hittades inte.</p>';
     return;
   }
-  document.head.insertAdjacentHTML(
-    "beforeend",
-    `<link rel="stylesheet" href="games/${id}/theme.css">`,
-  );
-  const [res, games] = await Promise.all([
-    fetch(`games/${id}/rules.md`),
-    fetch("games/games.json").then((r) => (r.ok ? r.json() : [])),
-  ]);
-  if (!res.ok) {
-    app.innerHTML = '<p class="error">Spelet hittades inte.</p>';
-    return;
-  }
-  const md = await res.text();
 
-  const tokens = marked.lexer(md);
-  const { rest, variants, title } = extractVariants(tokens);
-
-  const logoFile = games.find((g) => g.id === id)?.logo;
-  const logo = logoFile
-    ? `<img class="game-logo" src="games/${id}/${encodeURIComponent(logoFile)}" alt="${escapeHtml(title)}">`
+  const logo = game.logoUrl
+    ? `<img class="game-logo" src="${game.logoUrl}" alt="${escapeHtml(game.title)}">`
     : "";
 
-  document.title = title ? `${title} – Spelregler` : "Spelregler";
-  app.innerHTML = `${logo}<article class="rules">${marked.parser(rest)}</article>`;
-  if (variants) {
-    app.insertAdjacentElement("beforeend", buildVariantsSheet(title, variants));
+  document.title = game.title ? `${game.title} – Spelregler` : "Spelregler";
+  app.innerHTML = `${logo}<article class="rules">${game.rulesHtml}</article>`;
+  if (game.variants) {
+    app.insertAdjacentElement(
+      "beforeend",
+      buildVariantsSheet(game.title, game.variants),
+    );
   }
-}
-
-// Splits the token stream: everything except the `## Variants` heading and
-// its table is rendered as ordinary Markdown.
-function extractVariants(tokens) {
-  const rest = [];
-  let variants = null;
-  let title = "";
-  let skipTable = false;
-
-  for (const tok of tokens) {
-    if (tok.type === "heading" && tok.depth === 1 && !title) title = tok.text;
-    if (
-      tok.type === "heading" &&
-      tok.depth === 2 &&
-      tok.text.trim() === "Variants"
-    ) {
-      skipTable = true;
-      continue;
-    }
-    if (skipTable) {
-      if (tok.type === "table") {
-        variants = tok.rows.map((cells) => ({
-          rule: cellHtml(cells[0]),
-          no: cellHtml(cells[1]),
-          yes: cellHtml(cells[2]),
-          note: cellHtml(cells[3]),
-        }));
-        skipTable = false;
-        continue;
-      }
-      if (tok.type === "space") continue;
-      skipTable = false; // heading without a table: fall through
-    }
-    rest.push(tok);
-  }
-  return { rest, variants, title };
-}
-
-function cellHtml(cell) {
-  return cell ? marked.parseInline(cell.text) : "";
 }
 
 function buildVariantsSheet(title, variants) {

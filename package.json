@@ -1,9 +1,12 @@
 {
+  "type": "module",
   "scripts": {
-    "start": "serve -p 3434 ."
+    "start": "serve -p 3434 .",
+    "test": "node --test"
   },
   "devDependencies": {
     "lefthook": "^2.1.10",
+    "marked": "^12.0.2",
     "oxfmt": "^0.58.0",
     "oxlint": "^1.73.0",
     "serve": "^14.2.6"
