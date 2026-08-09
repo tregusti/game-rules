@@ -4,8 +4,9 @@
 
 // A relative path, so the browser and Node load this same file with no
 // resolution config on either side. See vendor/README.md to update it.
-import { marked } from "./vendor/marked.esm.js";
+import { marked } from "../vendor/marked.esm.js";
 
+// Fetched paths are relative to index.html at the site root, not to this file.
 const MANIFEST_URL = "games/games.json";
 const GAME_ID = /^[\w-]+$/;
 

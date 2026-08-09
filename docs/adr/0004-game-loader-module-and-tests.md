@@ -1,11 +1,16 @@
 # Game loading behind one module, app.js as an ES module
 
 How a Game is stored — the game folder layout, the manifest lookup, and turning
-a rules file into page HTML — lives in `game.js` behind `loadGame(id)`, which
-takes an id and returns a Game. `app.js` is now an ES module that imports it and
-does nothing but assemble DOM. Previously `renderGame` did all of it inline, so
-the folder layout was restated at three call sites and nothing could run outside
-a browser.
+a rules file into page HTML — lives in `src/game.js` behind `loadGame(id)`,
+which takes an id and returns a Game. `src/app.js` is now an ES module that
+imports it and does nothing but assemble DOM. Previously `renderGame` did all of
+it inline, so the folder layout was restated at three call sites and nothing
+could run outside a browser.
+
+Source lives in `src/`, with `games/` and `vendor/` beside it and `index.html`
+at the repo root. The root is the site root: `index.html` must sit there because
+the loader's fetch paths (`games/…`) resolve against the document, not against
+the module. So the static server keeps serving `.`.
 
 `loadGame` takes an optional `fetch` adapter, defaulting to the browser's, so
 tests drive the same interface the page does with in-memory fixtures. Tests run

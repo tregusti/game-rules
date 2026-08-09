@@ -7,7 +7,7 @@ between.
 ## marked.esm.js
 
 [marked](https://github.com/markedjs/marked) v12.0.2, MIT licensed — the GFM
-parser behind `game.js`.
+parser behind `src/game.js`.
 
 To update, pick the version and re-copy the ESM build:
 
