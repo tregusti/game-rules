@@ -3,3 +3,5 @@ pre-commit:
     - name: oxlint
       run: npx oxlint {staged_files}
       glob: "*.{js,mjs,cjs}"
+      exclude:
+        - "vendor/**" # third-party code, not ours to lint

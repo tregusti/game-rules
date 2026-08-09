@@ -2,9 +2,9 @@
 // the manifest, and how a rules file becomes a page. Callers get an id in and a
 // Game out.
 
-// Resolved by the import map in index.html in the browser, and by node_modules
-// under Node, so the page and the tests parse with the same marked.
-import { marked } from "marked";
+// A relative path, so the browser and Node load this same file with no
+// resolution config on either side. See vendor/README.md to update it.
+import { marked } from "./vendor/marked.esm.js";
 
 const MANIFEST_URL = "games/games.json";
 const GAME_ID = /^[\w-]+$/;
