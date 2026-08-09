@@ -1,0 +1,7 @@
+:root {
+  --theme-bg: #249d8f; /* page background */
+  --theme-text: #2b2620; /* body text */
+  --theme-accent: #e76f51; /* headings, links, sheet header row */
+  --theme-frame: #e9c46a; /* card borders and table lines */
+  --theme-surface: #fdf0d5; /* card and sheet background */
+}

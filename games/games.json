@@ -1,5 +1,6 @@
 [
   { "id": "uno", "name": "Uno", "logo": "logo.png" },
   { "id": "vandtia", "name": "Vändtia" },
+  { "id": "sjuan", "name": "Sjuan" },
   { "id": "15-spelet", "name": "15-spelet" }
 ]
