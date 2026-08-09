@@ -2,7 +2,9 @@
 
 /* Defaults match games/TEMPLATE/theme.css; each game overrides them in
    games/<id>/theme.css. Muted and soft shades are derived, so a theme only
-   sets the five --theme-* colors. */
+   sets the five --theme-* colors. Print is itself a theme — see the
+   grayscale override at the bottom of this file — so colors below should
+   always go through these variables, never be hardcoded. */
 :root {
   --theme-bg: #f7f1e3;
   --theme-text: #2b2620;
@@ -376,13 +378,26 @@ table.variants {
 }
 
 @media print {
-  /* Grayscale comes from explicit colors below, not `filter: grayscale()`
-     on body — that filter makes Firefox print (and print-to-PDF) a blank
-     page. See https://bugzilla.mozilla.org/show_bug.cgi?id=943443 */
+  /* Print is a theme: re-point the five --theme-* colors at grayscale and
+     every rule above follows, derived shades included. Only geometry
+     (page size, breaks, pt sizes, border widths) is restated below.
+
+     `:root:root` is deliberate. A game's theme.css is appended to <head>
+     at runtime, so its `:root` comes later in document order than this
+     file; the doubled selector outranks it on specificity instead.
+
+     Grayscale comes from these colors, not `filter: grayscale()` on body —
+     that filter makes Firefox print (and print-to-PDF) a blank page.
+     See https://bugzilla.mozilla.org/show_bug.cgi?id=943443 */
+  :root:root {
+    --theme-bg: #fff;
+    --theme-text: #000;
+    --theme-accent: #000;
+    --theme-frame: #000;
+    --theme-surface: #fff;
+  }
+
   body {
-    background: #fff;
-    color: #000;
-    padding: 0;
     font-size: 9pt;
     line-height: 1.3;
   }
@@ -400,7 +415,6 @@ table.variants {
       display: inline;
       font-size: 1em;
       font-weight: normal;
-      color: #000;
       margin: 0;
       vertical-align: baseline;
     }
@@ -414,25 +428,11 @@ table.variants {
   }
 
   h1 {
-    color: #000;
     font-size: 14pt;
   }
   h2 {
-    color: #000;
-    border-bottom-color: #000;
     font-size: 9.5pt;
     margin: 0.7rem 0 0.3rem;
-  }
-  .rules > p:first-of-type,
-  .sheet h3 {
-    color: #444;
-  }
-  .rules ol li::before {
-    background: #eee;
-    color: #000;
-  }
-  .rules ul li::before {
-    background: #999;
   }
 
   .sheet {
@@ -450,13 +450,10 @@ table.variants {
     font-size: 8pt;
     break-inside: avoid;
 
-    th {
-      color: #000;
-    }
     th,
     td {
       padding: 2pt 3pt;
-      border-bottom: 0.5pt dotted #999;
+      border-bottom-width: 0.5pt;
     }
   }
 
@@ -465,36 +462,36 @@ table.variants {
 
     th,
     td {
-      border-bottom: 0.5pt solid #999;
+      /* Solid rather than the dotted screen rule: on paper the sheet has to
+         read as a grid you circle options inside. Rule-card tables keep the
+         lighter dotted rules — they are prose, not a grid. */
+      border-bottom-style: solid;
+      border-bottom-width: 0.5pt;
       padding: 2pt 1pt;
     }
     th {
-      background: none;
-      color: #000;
-      border-bottom: 1pt solid #000;
+      border-bottom-width: 1pt;
       font-size: 7pt;
     }
     th.group-title {
-      border-bottom: none;
-      border-left: 1pt solid #000;
+      border-left-width: 1pt;
     }
     td.rule {
       width: 34%;
     }
     td.rule .note {
       font-size: 5.5pt;
-      font-style: italic;
     }
     td.opt {
       font-size: 6pt;
     }
     td.g-start,
     th.g-start {
-      border-left: 1pt solid #000;
+      border-left-width: 1pt;
     }
     td:last-child,
     th:last-child {
-      border-right: 1pt solid #000;
+      border-right-width: 1pt;
     }
   }
 }

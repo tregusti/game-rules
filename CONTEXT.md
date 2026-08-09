@@ -18,8 +18,11 @@ prose and the variants section together — the rules stay next to the variants 
 they are at hand when authoring variants.
 
 **Theme**: A game's small set of colors that restyles its entire page. Every
-game has one; the template's theme is the default look. The theme never affects
-the printed sheet, which stays black on white.
+game has one; the template's theme is the default look. Printing is itself a
+theme — the same five variables re-pointed at grayscale — so the printed sheet
+stays black on white whatever a game's theme does. The print theme outranks a
+game's on specificity, which holds only as long as themes declare their colors
+on a plain `:root`.
 
 **Logo**: An optional image for a game, shown on its page above the rules and
 omitted in print.

@@ -1,7 +1,12 @@
 /*
  * Per-game theme: override any of these to restyle the whole game page.
- * Colors only — layout, typography, and print styles are global (print is
- * always black on white, so the theme never affects the printed sheet).
+ * Colors only — layout and typography are global.
+ *
+ * Printing re-points these same five variables at grayscale, so the printed
+ * sheet stays black on white whatever the theme does. That override wins on
+ * specificity, not order: declare the variables on a plain `:root` as below.
+ * A higher-specificity selector (`:root:root`, `html:root`) or `!important`
+ * would beat it and leak this game's colors into print.
  */
 :root {
   --theme-bg: #f7f1e3; /* page background */
