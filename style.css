@@ -85,6 +85,32 @@ h2 {
 }
 
 .rules {
+  --soft-accent: color-mix(
+    in srgb,
+    var(--theme-accent) 50%,
+    var(--theme-surface)
+  );
+
+  a {
+    color: var(--theme-accent);
+    text-decoration: underline var(--theme-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+
+    &:visited {
+      color: var(--soft-accent);
+      text-decoration-color: var(--soft-accent);
+    }
+    &:hover {
+      text-decoration-style: double;
+    }
+    &:focus {
+      outline: 2px solid var(--soft-accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
   ul {
     list-style: none;
     padding-left: 0;
