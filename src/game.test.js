@@ -27,14 +27,14 @@ function deps(files) {
   return { fetch: fakeFetch(files) };
 }
 
-test("loadGameList returns the manifest sorted by name", async () => {
+test("loadGameList returns the manifest in file order", async () => {
   const games = await loadGameList(deps({ "games/games.json": manifest }));
 
   assert.deepEqual(
     games.map((g) => g.id),
-    ["sjuan", "uno"],
+    ["uno", "sjuan"],
   );
-  assert.equal(games[1].name, "Uno");
+  assert.equal(games[0].name, "Uno");
 });
 
 test("loadGameList throws when the manifest is unreachable", async () => {
@@ -45,6 +45,18 @@ test("loadGame returns null for an id that is not a game folder name", async () 
   const game = await loadGame(
     "../secrets",
     deps({ "games/games.json": manifest }),
+  );
+
+  assert.equal(game, null);
+});
+
+test("loadGame returns null for an underscore-prefixed folder", async () => {
+  const game = await loadGame(
+    "_template",
+    deps({
+      "games/games.json": manifest,
+      "games/_template/rules.md": "# Game Name\n",
+    }),
   );
 
   assert.equal(game, null);
@@ -61,7 +73,7 @@ test("themeUrl names the game folder's theme, and rejects a non-id", () => {
   assert.equal(themeUrl("../secrets"), null);
 });
 
-test("loadGame takes the title from the first heading and renders the rules", async () => {
+test("loadGame lifts the title out of the rules and renders the rest", async () => {
   const game = await loadGame(
     "sjuan",
     deps({
@@ -71,8 +83,41 @@ test("loadGame takes the title from the first heading and renders the rules", as
   );
 
   assert.equal(game.title, "Sjuan");
+  assert.equal(game.tagline, "");
+  assert.doesNotMatch(game.rulesHtml, /<h1>/);
   assert.match(game.rulesHtml, /<h2>Setup<\/h2>/);
   assert.match(game.rulesHtml, /Deal seven cards/);
+});
+
+test("loadGame lifts the paragraph after the title out as the tagline", async () => {
+  const game = await loadGame(
+    "sjuan",
+    deps({
+      "games/games.json": manifest,
+      "games/sjuan/rules.md":
+        "# Sjuan\n\nBlock the others,\nlose your cards *first*.\n\n- Play a seven\n",
+    }),
+  );
+
+  assert.equal(
+    game.tagline,
+    "Block the others, lose your cards <em>first</em>.",
+  );
+  assert.doesNotMatch(game.rulesHtml, /Block the others/);
+  assert.match(game.rulesHtml, /Play a seven/);
+});
+
+test("loadGame has no tagline when prose does not follow the title", async () => {
+  const game = await loadGame(
+    "sjuan",
+    deps({
+      "games/games.json": manifest,
+      "games/sjuan/rules.md": "# Sjuan\n\n- Play a seven\n",
+    }),
+  );
+
+  assert.equal(game.tagline, "");
+  assert.match(game.rulesHtml, /Play a seven/);
 });
 
 test("loadGame lifts the variants section out of the rules", async () => {

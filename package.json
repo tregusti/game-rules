@@ -1,8 +1,10 @@
 {
   "type": "module",
   "scripts": {
+    "manifest": "node scripts/manifest.js",
+    "prestart": "npm run manifest",
     "start": "serve -p 3434 .",
-    "test": "node --test"
+    "test": "node scripts/manifest.js --check && node --test"
   },
   "devDependencies": {
     "lefthook": "^2.1.10",

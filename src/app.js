@@ -28,7 +28,7 @@ async function renderFrontPage() {
   const list = games
     .map(
       (g) =>
-        `<li><a class="game-link" href="?game=${encodeURIComponent(g.id)}">${escapeHtml(g.name)}</a></li>`,
+        `<li><a class="game-link" href="?game=${encodeURIComponent(g.id)}">${escapeHtml(g.name)}${tagline(g.tagline, "span")}</a></li>`,
     )
     .join("");
   app.innerHTML = `
@@ -61,7 +61,9 @@ async function renderGame(id) {
     : "";
 
   document.title = game.title ? `${game.title} – Spelregler` : "Spelregler";
-  app.innerHTML = `${logo}<article class="rules">${game.rulesHtml}</article>`;
+  app.innerHTML = `${logo}<article class="rules">
+    <h1>${escapeHtml(game.title)}</h1>${tagline(game.tagline, "p")}
+    ${game.rulesHtml}</article>`;
   if (game.variants) {
     app.insertAdjacentElement(
       "beforeend",
@@ -105,6 +107,13 @@ function buildVariantsSheet(title, variants) {
       <tbody>${rows}</tbody>
     </table>`;
   return sheet;
+}
+
+// A tagline is optional, and is already inline HTML from the rules file — like
+// the variants cells, it is our own Markdown, not user input to escape. The
+// front page needs it inside a link, so the element is the caller's choice.
+function tagline(html, tag) {
+  return html ? `<${tag} class="tagline">${html}</${tag}>` : "";
 }
 
 function range(n) {

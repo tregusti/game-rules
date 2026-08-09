@@ -5,3 +5,6 @@ pre-commit:
       glob: "*.{js,mjs,cjs}"
       exclude:
         - "vendor/**" # third-party code, not ours to lint
+    - name: manifest
+      run: npm run manifest && git add games/games.json
+      glob: "games/**"

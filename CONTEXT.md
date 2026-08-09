@@ -12,6 +12,12 @@ game folder.
 
 **Game folder**: The folder in `games/` named by the game's id, holding
 everything about one game: its rules file, its theme, and optionally its logo.
+It is the single source of truth about a game — everything the site knows is
+read from it. A folder whose name starts with `_` is not a game (`_template`).
+
+**Manifest**: `games/games.json`, the list of games the static site fetches
+because it cannot list directories. Generated from the game folders by
+`npm run manifest` and committed; never hand-edited.
 
 **Rules file**: The one Markdown file in a game folder, holding the rule card
 prose and the variants section together — the rules stay next to the variants so
@@ -24,8 +30,13 @@ stays black on white whatever a game's theme does. The print theme outranks a
 game's on specificity, which holds only as long as themes declare their colors
 on a plain `:root`.
 
+**Tagline**: A game's one-line description — the paragraph directly under the H1
+in its rules file. Optional. Shown muted under the game's heading and under its
+name in the front page list.
+
 **Logo**: An optional image for a game, shown on its page above the rules and
-omitted in print.
+omitted in print. Named `logo.*` in the game folder, which is how the manifest
+generator finds it; a folder with two of them is an error.
 
 **Rule card**: A game's rules in short list form, meant to print on A6 and be
 read fast. Prose is kept to a minimum — bullet lists are the norm. _Avoid_:

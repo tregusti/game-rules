@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=Playfair+Display:wght@700;900&display=swap");
 
-/* Defaults match games/TEMPLATE/theme.css; each game overrides them in
+/* Defaults match games/_template/theme.css; each game overrides them in
    games/<id>/theme.css. Muted and soft shades are derived, so a theme only
    sets the five --theme-* colors. Print is itself a theme — see the
    grayscale override at the bottom of this file — so colors below should
@@ -77,6 +77,14 @@ h2 {
   border-bottom: 2px solid var(--theme-accent);
   padding-bottom: 0.2rem;
   margin: 1.5rem 0 0.6rem;
+}
+
+/* The one-line description under a heading: the front page's own, a game's
+   under its H1, and each game's in the front page list. */
+.tagline {
+  color: var(--muted);
+  font-style: italic;
+  margin: 0;
 }
 
 .game-logo {
@@ -213,11 +221,6 @@ h2 {
   text-align: center;
   margin-bottom: 1.5rem;
 }
-.tagline {
-  color: var(--muted);
-  font-style: italic;
-  margin: 0;
-}
 .game-list {
   list-style: none;
   padding: 0;
@@ -239,6 +242,14 @@ h2 {
 
   &:hover {
     border-color: var(--theme-accent);
+  }
+
+  /* The tagline sits inside the link so the whole card stays clickable. */
+  .tagline {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-top: 0.15rem;
   }
 }
 

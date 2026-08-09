@@ -8,7 +8,9 @@ import { marked } from "../vendor/marked.esm.js";
 
 // Fetched paths are relative to index.html at the site root, not to this file.
 const MANIFEST_URL = "games/games.json";
-const GAME_ID = /^[\w-]+$/;
+// An underscore-prefixed folder is not a game, so `_template` is neither
+// listed by the manifest generator nor reachable as `?game=_template`.
+const GAME_ID = /^(?!_)[\w-]+$/;
 
 // The browser's fetch, unless a caller supplies one. It must stay bound to the
 // global object, so it is wrapped rather than aliased.
@@ -25,18 +27,24 @@ export function themeUrl(id) {
   return GAME_ID.test(id) ? `games/${id}/theme.css` : null;
 }
 
-/** The games on the site, ordered for display. */
+/**
+ * The games on the site, in display order — the manifest is generated already
+ * sorted (see scripts/manifest.js), so ordering is not decided again here.
+ */
 export async function loadGameList(deps) {
   const fetch = fetcher(deps);
   const games = await loadManifest(fetch);
   if (!games) throw new Error(`${MANIFEST_URL} is unavailable`);
-  return games.sort((a, b) => a.name.localeCompare(b.name));
+  return games;
 }
 
 /**
- * The Game with this id, or null if there is no such game.
+ * The Game with this id, or null if there is no such game. `title` and
+ * `tagline` are lifted out of the rules file, so `rulesHtml` is the prose
+ * below the header — the caller assembles the header itself.
  * @returns {Promise<null | {
- *   title: string, rulesHtml: string, logoUrl: string | null,
+ *   title: string, tagline: string, rulesHtml: string,
+ *   logoUrl: string | null,
  *   variants: null | Array<
  *     { rule: string, no: string, yes: string, note: string }>,
  * }>}
@@ -52,10 +60,11 @@ export async function loadGame(id, deps) {
   if (!res.ok) return null;
 
   const tokens = marked.lexer(await res.text());
-  const { rest, variants, title } = extractVariants(tokens);
+  const { rest, variants, title, tagline } = splitRules(tokens);
 
   return {
     title,
+    tagline,
     rulesHtml: marked.parser(rest),
     logoUrl: entry?.logo
       ? `games/${id}/${encodeURIComponent(entry.logo)}`
@@ -76,16 +85,35 @@ async function manifestEntry(fetch, id) {
   return games?.find((g) => g.id === id) ?? null;
 }
 
-// Splits the token stream: everything except the `## Variants` heading and
-// its table is rendered as ordinary Markdown.
-function extractVariants(tokens) {
+// Splits the token stream into the pieces that have a name of their own — the
+// title, the tagline, the `## Variants` table — and the free-form prose that
+// is left. Everything in `rest` is rendered as ordinary Markdown.
+function splitRules(tokens) {
   const rest = [];
   let variants = null;
   let title = "";
+  let tagline = "";
   let skipTable = false;
+  let atTagline = false;
 
   for (const tok of tokens) {
-    if (tok.type === "heading" && tok.depth === 1 && !title) title = tok.text;
+    if (!title && tok.type === "heading" && tok.depth === 1) {
+      title = tok.text;
+      atTagline = true;
+      continue;
+    }
+    // The tagline is the paragraph right after the H1, and it is optional:
+    // anything else there is prose and ends the search.
+    if (atTagline) {
+      if (tok.type === "space") continue;
+      atTagline = false;
+      if (tok.type === "paragraph") {
+        // One line by definition, so a hard-wrapped source line collapses —
+        // it renders the same either way, and keeps the manifest single-line.
+        tagline = marked.parseInline(tok.text).replace(/\s*\n\s*/g, " ");
+        continue;
+      }
+    }
     if (
       tok.type === "heading" &&
       tok.depth === 2 &&
@@ -110,7 +138,7 @@ function extractVariants(tokens) {
     }
     rest.push(tok);
   }
-  return { rest, variants, title };
+  return { rest, variants, title, tagline };
 }
 
 function cellHtml(cell) {

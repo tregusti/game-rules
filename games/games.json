@@ -1,6 +1,23 @@
 [
-  { "id": "uno", "name": "Uno", "logo": "logo.png" },
-  { "id": "vandtia", "name": "Vändtia" },
-  { "id": "sjuan", "name": "Sjuan" },
-  { "id": "15-spelet", "name": "15-spelet" }
+  {
+    "id": "15-spelet",
+    "name": "15-spelet",
+    "tagline": "Det spel jag växte upp med hos min far. En variant av kontraktrummy, eller progressiv rummy."
+  },
+  {
+    "id": "sjuan",
+    "name": "Sjuan",
+    "tagline": "Bli av med dina kort först genom att blockera andra spelare."
+  },
+  {
+    "id": "uno",
+    "name": "Uno",
+    "tagline": "Matcha färg eller siffra — bli först av med alla kort.",
+    "logo": "logo.png"
+  },
+  {
+    "id": "vandtia",
+    "name": "Vändtia",
+    "tagline": "Bli av med alla dina kort — sist kvar är skitgubben."
+  }
 ]
