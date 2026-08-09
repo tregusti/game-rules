@@ -137,14 +137,16 @@ function buildVariantsSheet(title, variants) {
     .join("");
 
   sheet.innerHTML = `
-    <header class="sheet-header">
-      <h2>${escapeHtml(title)}</h2>
-      <span class="sheet-tag">Husregler</span>
-    </header>
     <table class="variants">
       <thead>
-        <tr><th class="rule"></th><th colspan="${SESSION_GROUPS * 2}" class="group-title">Spelomgång</th></tr>
-        <tr><th class="rule"></th>${groupHeaders}</tr>
+        <tr>
+          <th rowspan="2">
+            <h2>${escapeHtml(title)}</h2>
+            <h3>Husregler</h3>
+          </th>
+          <th colspan="${SESSION_GROUPS * 2}" class="group-title">Spelomgång</th>
+        </tr>
+        <tr>${groupHeaders}</tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>`;

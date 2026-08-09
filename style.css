@@ -240,35 +240,6 @@ h2 {
   }
 }
 
-/* Variants sheet */
-.sheet {
-  margin-top: 2.5rem;
-  background: var(--theme-surface);
-  border: 1.5px solid var(--theme-frame);
-  border-radius: 12px;
-  padding: 1rem;
-}
-.sheet-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
-}
-.sheet-header h2 {
-  margin: 0;
-  border: none;
-  padding: 0;
-  font-size: 1.3rem;
-  text-transform: none;
-  letter-spacing: normal;
-}
-.sheet-tag {
-  color: var(--muted);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 q {
   quotes: none;
   background: color-mix(in srgb, var(--theme-accent) 12%, transparent);
@@ -315,6 +286,30 @@ table:not(.variants) {
   }
 }
 
+.sheet {
+  margin-top: 2.5rem;
+  background: var(--theme-surface);
+  border: 1.5px solid var(--theme-frame);
+  border-radius: 12px;
+  padding: 1rem;
+
+  h2 {
+    margin: 0;
+    border: none;
+    padding: 0;
+    font-size: 1.3rem;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  h3 {
+    margin: 0.3rem 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
 table.variants {
   width: 100%;
   border-collapse: collapse;
@@ -334,13 +329,6 @@ table.variants {
     text-align: center;
     border-bottom: 2px solid var(--theme-accent);
     padding: 0.25rem 0.2rem;
-  }
-  /* Group-title row (spanning "Spelomgång" over all session columns) has
-     no divider of its own — the numbered row below it keeps the strong
-     accent divider that separates headers from body. Its left border
-     starts here so it runs the same height as the table's right border. */
-  thead tr:first-child th.rule {
-    border-bottom: none;
   }
   th.group-title {
     text-transform: uppercase;
@@ -436,7 +424,7 @@ table.variants {
     margin: 0.7rem 0 0.3rem;
   }
   .rules > p:first-of-type,
-  .sheet-tag {
+  .sheet h3 {
     color: #444;
   }
   .rules ol li::before {
@@ -444,12 +432,6 @@ table.variants {
     color: #000;
   }
   .rules ul li::before {
-    background: #000;
-  }
-  .rules ul ul li::before {
-    background: #555;
-  }
-  .rules ul ul ul li::before {
     background: #999;
   }
 
@@ -460,7 +442,7 @@ table.variants {
     padding: 0;
     margin: 0;
   }
-  .sheet-header h2 {
+  .sheet h2 {
     font-size: 12pt;
   }
 
@@ -491,9 +473,6 @@ table.variants {
       color: #000;
       border-bottom: 1pt solid #000;
       font-size: 7pt;
-    }
-    thead tr:first-child th.rule {
-      border-bottom: none;
     }
     th.group-title {
       border-bottom: none;
