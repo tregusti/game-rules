@@ -12,9 +12,11 @@ There is one `<nav id="menu">` in the document and CSS decides its shape. At
 viewport top with the list scrolling inside it, so the menu is still there
 several screens into a long rule card. Below that width the same element is an
 off-canvas drawer over a dimmed backdrop, opened from a thin sticky header that
-carries the button and the site's name. Two shapes rather than one because 200px
-of menu plus the 640px rules column stops fitting at about 880px — the
-breakpoint is where the layout runs out of room, not a device size.
+carries the button and the site's name. The name stays on both sides of the
+breakpoint — above it the header is no longer a bar, just the name on a plain
+row above the rules. Two shapes rather than one because 200px of menu plus the
+640px rules column stops fitting at about 880px — the breakpoint is where the
+layout runs out of room, not a device size.
 
 The rules column is no longer centered on its own. `#shell` is the centering box
 and the menu and the content are centered together as a pair, which is why

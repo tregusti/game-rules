@@ -211,9 +211,9 @@ body {
     display: none;
   }
 
-  /* Nothing left in the header row: the sidebar is the menu, and the site's
-     name is already the front page's heading. It keeps its 1rem so the rules
-     start where they do on the front page. */
+  /* The header stops being a bar: the sidebar is the menu, so the button goes
+     and the site's name is left standing on a plain row, which keeps its 1rem
+     above the rules. */
   #nav {
     position: static;
     display: block;
@@ -222,7 +222,7 @@ body {
     background: none;
     border-bottom: none;
   }
-  #nav > * {
+  #menu-toggle {
     display: none;
   }
 }
