@@ -19,6 +19,12 @@ read from it. A folder whose name starts with `_` is not a game (`_template`).
 because it cannot list directories. Generated from the game folders by
 `npm run manifest` and committed; never hand-edited.
 
+**Game menu**: The list of every game that each game page carries, so a reader
+can switch games without going through the front page. One list in two shapes: a
+sidebar column beside the rules on a wide screen, a drawer behind a header
+button on a narrow one. It reads the manifest, and the front page does not have
+one. _Avoid_: navigation, sidebar (the sidebar is only one of its two shapes)
+
 **Rules file**: The one Markdown file in a game folder, holding the rule card
 prose and the variants section together — the rules stay next to the variants so
 they are at hand when authoring variants.

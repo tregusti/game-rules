@@ -14,8 +14,10 @@ const GAME_ID = /^(?!_)[\w-]+$/;
 
 // The browser's fetch, unless a caller supplies one. It must stay bound to the
 // global object, so it is wrapped rather than aliased.
+const browserFetch = (url) => globalThis.fetch(url);
+
 function fetcher({ fetch } = {}) {
-  return fetch ?? ((url) => globalThis.fetch(url));
+  return fetch ?? browserFetch;
 }
 
 /**
@@ -73,8 +75,20 @@ export async function loadGame(id, deps) {
   };
 }
 
+// One request per page load: a game page needs the manifest twice over, once
+// for the menu's game list and once for the game's logo. Only the browser's
+// fetch is shared — a caller that supplied its own must see every call, or
+// tests could not count them.
+let sharedManifest = null;
+
+function loadManifest(fetch) {
+  if (fetch !== browserFetch) return fetchManifest(fetch);
+  sharedManifest ??= fetchManifest(fetch);
+  return sharedManifest;
+}
+
 // null when the manifest is not there; each caller decides what that costs.
-async function loadManifest(fetch) {
+async function fetchManifest(fetch) {
   const res = await fetch(MANIFEST_URL);
   return res.ok ? res.json() : null;
 }

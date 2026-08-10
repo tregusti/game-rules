@@ -1,9 +1,9 @@
 import { loadGame, loadGameList, themeUrl } from "./game.js";
+import { mountMenu } from "./menu.js";
 
 const SESSION_GROUPS = 4;
 
 const app = document.getElementById("app");
-const nav = document.getElementById("nav");
 
 async function main() {
   const game = new URLSearchParams(location.search).get("game");
@@ -21,7 +21,6 @@ async function main() {
 }
 
 async function renderFrontPage() {
-  nav.hidden = true;
   const games = await loadGameList();
 
   document.title = "Spelregler";
@@ -40,7 +39,6 @@ async function renderFrontPage() {
 }
 
 async function renderGame(id) {
-  nav.hidden = false;
   // Start the theme downloading alongside the rules, not after them.
   const theme = themeUrl(id);
   if (theme) {
@@ -49,6 +47,14 @@ async function renderGame(id) {
       `<link rel="stylesheet" href="${theme}">`,
     );
   }
+
+  // The menu is built alongside the rules rather than after them, and an
+  // unreachable manifest costs the menu, not the page — the same bargain the
+  // loader already makes for a game's logo.
+  const menu = loadGameList().then(
+    (games) => mountMenu(games, id),
+    (err) => console.error(err),
+  );
 
   const game = await loadGame(id);
   if (!game) {
@@ -70,6 +76,7 @@ async function renderGame(id) {
       buildVariantsSheet(game.title, game.variants),
     );
   }
+  await menu;
 }
 
 function buildVariantsSheet(title, variants) {

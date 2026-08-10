@@ -12,6 +12,12 @@
   --theme-frame: #c8b89a;
   --theme-surface: #ffffff;
 
+  /* The menu's column, and the one gap value the layout uses: page background
+     showing beside the content column on narrow, and between the menu and the
+     content on wide. */
+  --menu-width: 200px;
+  --gap: 10px;
+
   --muted: color-mix(in srgb, var(--theme-text) 55%, var(--theme-bg));
   --frame-soft: color-mix(in srgb, var(--theme-frame) 50%, var(--theme-bg));
   --accented-bg-strong: color-mix(
@@ -39,9 +45,20 @@ body {
   line-height: 1.35;
 }
 
+/* The centering box is the shell, not #content: on a wide screen the menu and
+   the content are centered together as a pair, so the rules column sits beside
+   the menu rather than in the middle of the viewport. */
+#shell {
+  display: flex;
+  justify-content: center;
+}
+
 #content {
   max-width: 640px;
-  margin: 0 auto;
+  /* Not `0 auto`: as a flex item that would eat the shell's free space and
+     centre the column on its own. The side margins let the page background
+     show beside the column; the shell does the centering. */
+  margin: 0 var(--gap);
   padding: 20px;
   background: var(--theme-surface);
   border-left: 1px solid var(--theme-frame);
@@ -49,17 +66,172 @@ body {
   min-height: 100vh;
 }
 
+/* A thin sticky header carrying the menu button and the site's name. The
+   negative margins bleed it out past #content's padding to the column's edges,
+   so the rules scroll under an opaque bar rather than beside it. Above the
+   breakpoint the menu is a sidebar and this row holds nothing — see the wide
+   block below. */
 #nav {
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -20px -20px 1rem;
+  padding: 5px 14px;
+  background: var(--theme-surface);
+  border-bottom: 2px solid var(--theme-accent);
+}
 
+#brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--theme-accent);
+}
+
+/* Borderless: the header's bottom rule is the only frame in that row. */
+#menu-toggle {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--theme-accent);
+  }
+}
+
+/* ---------- the game menu ---------- */
+
+/* Narrow: an off-canvas drawer over a dimmed backdrop, opened from the header.
+   One list serves both shapes, so this element becomes the sidebar in the wide
+   block below. */
+#menu {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(80vw, 260px);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--theme-surface);
+  border-right: 1.5px solid var(--theme-frame);
+}
+.menu-open #menu {
+  display: flex;
+}
+
+/* The padding belongs to the scrolling list, not to #menu: the scroll container
+   has to reach the menu's edges or its scrollbar sits inset from them. */
+#menu-list {
+  list-style: none;
+  overflow-y: auto;
+  margin: 0;
+  padding: 20px 10px;
+  font-size: 0.95rem;
+
+  li {
+    margin: 0;
+  }
+  li.menu-sep {
+    border-top: 1px dotted var(--frame-soft);
+    margin: 0.4rem 0;
+  }
   a {
-    color: var(--theme-accent);
+    display: block;
+    padding: 0.3rem 0.6rem;
+    /* Transparent on every row, so marking the current one shifts nothing. */
+    border-left: 3px solid transparent;
+    color: var(--muted);
     text-decoration: none;
   }
   a:hover {
-    text-decoration: underline;
+    color: var(--theme-accent);
   }
+  /* You are here. */
+  a[aria-current="page"] {
+    border-left-color: var(--theme-accent);
+    color: var(--theme-accent);
+    font-weight: 600;
+  }
+}
+
+#menu-backdrop {
+  display: none;
+}
+.menu-open #menu-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--theme-text) 45%, transparent);
+}
+/* The drawer is modal, so the page behind it must not scroll. */
+.menu-open body {
+  overflow: hidden;
+}
+
+/* Wide: the menu is a full-height column beside the content, sticky so it is
+   always there while the rules scroll past it. */
+@media (min-width: 880px) {
+  #shell {
+    gap: var(--gap);
+  }
+  #content {
+    margin: 0;
+  }
+
+  #menu {
+    position: sticky;
+    /* Not stretched by the flex row: sticky needs room to move inside it. */
+    align-self: flex-start;
+    top: 0;
+    height: 100vh;
+    flex: none;
+    width: var(--menu-width);
+    display: flex;
+    /* Its own frame on both sides — background shows in the gap, so it is a
+       column of its own rather than one half of a shared edge. */
+    border-left: 1px solid var(--theme-frame);
+    border-right: 1px solid var(--theme-frame);
+  }
+  .menu-open #menu-backdrop {
+    display: none;
+  }
+
+  /* Nothing left in the header row: the sidebar is the menu, and the site's
+     name is already the front page's heading. It keeps its 1rem so the rules
+     start where they do on the front page. */
+  #nav {
+    position: static;
+    display: block;
+    margin: 0 0 1rem;
+    padding: 0;
+    background: none;
+    border-bottom: none;
+  }
+  #nav > * {
+    display: none;
+  }
+}
+
+/* Game-page chrome, so the front page carries neither. Specificity keeps this
+   ahead of the display rules above, in both layouts. */
+#menu[hidden],
+#nav[hidden] {
+  display: none;
 }
 
 h1 {
@@ -412,8 +584,12 @@ table.variants {
     font-size: 9pt;
     line-height: 1.3;
   }
+  #shell {
+    display: block;
+  }
   #content {
     max-width: none;
+    margin: 0;
     border: none;
   }
   q {
@@ -431,6 +607,8 @@ table.variants {
     }
   }
   #nav,
+  #menu,
+  #menu-backdrop,
   .game-logo {
     display: none;
   }

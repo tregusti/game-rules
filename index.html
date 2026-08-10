@@ -7,12 +7,31 @@
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
-    <div id="content">
-      <nav id="nav"><a href="./">&larr; Alla spel</a></nav>
-      <main id="app">
-        <p class="loading">Laddar&hellip;</p>
-      </main>
+    <!-- The menu and the header start hidden: they are game-page chrome, and
+         the front page is its own game list. app.js reveals them. -->
+    <div id="shell">
+      <nav id="menu" aria-label="Spel" hidden>
+        <ul id="menu-list"></ul>
+      </nav>
+      <div id="content">
+        <div id="nav" hidden>
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Spel"
+            aria-controls="menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <span id="brand">Spelregler</span>
+        </div>
+        <main id="app">
+          <p class="loading">Laddar&hellip;</p>
+        </main>
+      </div>
     </div>
+    <div id="menu-backdrop"></div>
     <script type="module" src="src/app.js"></script>
   </body>
 </html>
