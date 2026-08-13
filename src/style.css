@@ -55,6 +55,10 @@ body {
 
 #content {
   max-width: 640px;
+  /* Fills the row instead of shrink-to-fitting its current children, so the
+     column's width doesn't jump between the loading placeholder and the
+     rendered content — max-width above is the only clamp. */
+  flex-grow: 1;
   /* Not `0 auto`: as a flex item that would eat the shell's free space and
      centre the column on its own. The side margins let the page background
      show beside the column; the shell does the centering. */
