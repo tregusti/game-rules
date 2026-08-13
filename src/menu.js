@@ -18,10 +18,9 @@ const wide = () => matchMedia(WIDE).matches;
  */
 export function mountMenu(games, currentId) {
   const menu = document.getElementById("menu");
-  const list = document.getElementById("menu-list");
   const toggle = document.getElementById("menu-toggle");
 
-  list.replaceChildren(...rows(games, currentId));
+  updateMenu(games, currentId);
   menu.hidden = false;
   document.getElementById("nav").hidden = false;
 
@@ -36,6 +35,17 @@ export function mountMenu(games, currentId) {
   // Growing past the breakpoint turns the drawer into the sidebar, and a
   // sidebar is never "open".
   matchMedia(WIDE).addEventListener("change", (e) => e.matches && close());
+}
+
+/**
+ * Replaces the menu's game rows in place, e.g. when the manifest changes
+ * underneath an already-mounted page. Unlike mountMenu, safe to call more
+ * than once per page load — it touches no event wiring.
+ */
+export function updateMenu(games, currentId) {
+  document
+    .getElementById("menu-list")
+    .replaceChildren(...rows(games, currentId));
 }
 
 // "Alla spel" first — the front page is a destination of its own — then a rule,

@@ -1,0 +1,2 @@
+/games/*
+  Cache-Control: max-age=0, stale-while-revalidate=86400

@@ -27,6 +27,43 @@ function deps(files) {
   return { fetch: fakeFetch(files) };
 }
 
+// A fetch adapter that answers with a given ETag, and a 304 when the request
+// carries a matching If-None-Match — enough to drive the cachedFetch
+// revalidation path without a real network.
+function conditionalFetch(files) {
+  return async (url, opts) => {
+    const file = files[url];
+    if (!file) return { ok: false, status: 404 };
+    const inm = opts?.headers?.["If-None-Match"];
+    if (inm && inm === file.etag) {
+      return { ok: false, status: 304, headers: { get: () => null } };
+    }
+    return {
+      ok: true,
+      status: 200,
+      text: async () => file.body,
+      json: async () => JSON.parse(file.body),
+      headers: { get: (name) => (name === "etag" ? file.etag : null) },
+    };
+  };
+}
+
+// A minimal localStorage-alike backed by a Map, standing in for the browser's.
+function fakeStorage() {
+  const map = new Map();
+  return {
+    getItem: (k) => map.get(k) ?? null,
+    setItem: (k, v) => map.set(k, v),
+    removeItem: (k) => map.delete(k),
+  };
+}
+
+function cacheEntry(body, etag = null) {
+  return JSON.stringify({ body, etag });
+}
+
+const settle = () => new Promise((r) => setTimeout(r, 0));
+
 test("loadGameList returns the manifest in file order", async () => {
   const games = await loadGameList(deps({ "games/games.json": manifest }));
 
@@ -226,4 +263,116 @@ test("loadGame still loads when the manifest is unreachable", async () => {
 
   assert.equal(game.title, "Sjuan");
   assert.equal(game.logoUrl, null);
+});
+
+test("loadGame renders from a warm cache without waiting on the network", async () => {
+  const storage = fakeStorage();
+  storage.setItem("cache:v1:games/sjuan/rules.md", cacheEntry("# Sjuan\n"));
+  storage.setItem("cache:v1:games/games.json", cacheEntry(manifest));
+
+  // A fetch that never resolves stands in for a slow network: if loadGame
+  // waited on it, this test would time out instead of finishing.
+  const fetch = () => new Promise(() => {});
+
+  const game = await loadGame("sjuan", { fetch, storage });
+
+  assert.equal(game.title, "Sjuan");
+});
+
+test("loadGame calls onChange when a background revalidation finds the rules file changed", async () => {
+  const storage = fakeStorage();
+  storage.setItem("cache:v1:games/sjuan/rules.md", cacheEntry("# Sjuan\n"));
+  const fetch = conditionalFetch({
+    "games/games.json": { body: manifest, etag: "m1" },
+    "games/sjuan/rules.md": { body: "# Sjuan!\n", etag: "r2" },
+  });
+
+  const updates = [];
+  const game = await loadGame("sjuan", {
+    fetch,
+    storage,
+    onChange: (g) => updates.push(g),
+  });
+  assert.equal(game.title, "Sjuan");
+
+  await settle();
+
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0].title, "Sjuan!");
+  assert.equal(
+    JSON.parse(storage.getItem("cache:v1:games/sjuan/rules.md")).body,
+    "# Sjuan!\n",
+  );
+});
+
+test("loadGame does not call onChange when revalidation finds no change", async () => {
+  const storage = fakeStorage();
+  storage.setItem(
+    "cache:v1:games/sjuan/rules.md",
+    cacheEntry("# Sjuan\n", "r1"),
+  );
+  const fetch = conditionalFetch({
+    "games/games.json": { body: manifest, etag: "m1" },
+    "games/sjuan/rules.md": { body: "# Sjuan\n", etag: "r1" },
+  });
+
+  const onChange = () => assert.fail("onChange should not fire");
+  await loadGame("sjuan", { fetch, storage, onChange });
+
+  await settle();
+});
+
+test("loadGame does not call onChange when revalidation fails", async () => {
+  const storage = fakeStorage();
+  storage.setItem("cache:v1:games/sjuan/rules.md", cacheEntry("# Sjuan\n"));
+  const fetch = async (url) =>
+    url.includes("rules.md")
+      ? Promise.reject(new Error("offline"))
+      : { ok: true, status: 200, text: async () => manifest };
+
+  const onChange = () => assert.fail("onChange should not fire");
+  const game = await loadGame("sjuan", { fetch, storage, onChange });
+
+  assert.equal(game.title, "Sjuan");
+  await settle();
+});
+
+test("loadGame writes a cold fetch to storage for the next load", async () => {
+  const storage = fakeStorage();
+  const fetch = conditionalFetch({
+    "games/games.json": { body: manifest, etag: "m1" },
+    "games/sjuan/rules.md": { body: "# Sjuan\n", etag: "r1" },
+  });
+
+  await loadGame("sjuan", { fetch, storage });
+
+  assert.deepEqual(
+    JSON.parse(storage.getItem("cache:v1:games/sjuan/rules.md")),
+    { body: "# Sjuan\n", etag: "r1" },
+  );
+});
+
+test("loadGameList renders from a warm cache and calls onChange when the manifest changes", async () => {
+  const storage = fakeStorage();
+  storage.setItem("cache:v1:games/games.json", cacheEntry(manifest, "m1"));
+  const changedManifest = JSON.stringify([
+    { id: "uno", name: "Uno v2", logo: "logo.png" },
+    { id: "sjuan", name: "Sjuan" },
+  ]);
+  const fetch = conditionalFetch({
+    "games/games.json": { body: changedManifest, etag: "m2" },
+  });
+
+  const updates = [];
+  const games = await loadGameList({
+    fetch,
+    storage,
+    onChange: (g) => updates.push(g),
+  });
+  assert.equal(games[0].name, "Uno");
+
+  await settle();
+
+  assert.equal(updates.length, 1);
+  assert.equal(updates[0][0].name, "Uno v2");
 });

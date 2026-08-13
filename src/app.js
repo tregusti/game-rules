@@ -1,5 +1,5 @@
 import { loadGame, loadGameList, themeUrl } from "./game.js";
-import { mountMenu } from "./menu.js";
+import { mountMenu, updateMenu } from "./menu.js";
 
 const SESSION_GROUPS = 4;
 
@@ -21,8 +21,11 @@ async function main() {
 }
 
 async function renderFrontPage() {
-  const games = await loadGameList();
+  const games = await loadGameList({ onChange: renderFrontPageList });
+  renderFrontPageList(games);
+}
 
+function renderFrontPageList(games) {
   document.title = "Spelregler";
   const list = games
     .map(
@@ -51,17 +54,25 @@ async function renderGame(id) {
   // The menu is built alongside the rules rather than after them, and an
   // unreachable manifest costs the menu, not the page — the same bargain the
   // loader already makes for a game's logo.
-  const menu = loadGameList().then(
+  const menu = loadGameList({
+    onChange: (games) => updateMenu(games, id),
+  }).then(
     (games) => mountMenu(games, id),
     (err) => console.error(err),
   );
 
-  const game = await loadGame(id);
+  const game = await loadGame(id, { onChange: renderGameContent });
   if (!game) {
     app.innerHTML = '<p class="error">Spelet hittades inte.</p>';
     return;
   }
+  renderGameContent(game);
+  await menu;
+}
 
+// Called on the initial load, and again — silently, in place — whenever a
+// background cache revalidation finds the rules file has changed.
+function renderGameContent(game) {
   const logo = game.logoUrl
     ? `<img class="game-logo" src="${game.logoUrl}" alt="${escapeHtml(game.title)}">`
     : "";
@@ -76,7 +87,6 @@ async function renderGame(id) {
       buildVariantsSheet(game.title, game.variants),
     );
   }
-  await menu;
 }
 
 function buildVariantsSheet(title, variants) {
