@@ -4,7 +4,8 @@
     "manifest": "node scripts/manifest.js",
     "prestart": "npm run manifest",
     "start": "serve -p 3434 -s .",
-    "test": "node scripts/manifest.js --check && node --test"
+    "test": "node scripts/manifest.js --check && node --test",
+    "deploy": "./scripts/deploy.sh"
   },
   "devDependencies": {
     "lefthook": "^2.1.10",
